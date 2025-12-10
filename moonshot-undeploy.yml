@@ -1,0 +1,8 @@
+- name: Undeploy Moonshot and Postgres
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - role: postgres-undeploy
+      tags: ["postgres"]
+    - role: moonshot-undeploy
+      tags: ["moonshot"]

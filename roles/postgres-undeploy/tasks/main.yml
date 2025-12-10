@@ -1,0 +1,28 @@
+- name: Delete postgres services
+  kubernetes.core.k8s:
+    api_version: v1
+    kind: Service
+    name: "{{ db_host }}"
+    namespace: default
+    state: absent
+
+- name: Delete postegres deployments
+  kubernetes.core.k8s:
+    api_version: apps/v1
+    kind: Deployment
+    name: postgres-deployment
+    namespace: default
+    state: absent
+
+- name: Debug pvc flag
+  ansible.builtin.debug:
+    var: delete_data
+
+- name: Delete postegres PVC
+  kubernetes.core.k8s:
+    api_version: v1
+    kind: PersistentVolumeClaim
+    name: "{{ pvc_name }}"
+    namespace: default
+    state: absent
+  when: (delete_data | default('true')) == 'true'

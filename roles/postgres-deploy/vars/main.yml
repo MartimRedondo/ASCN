@@ -1,0 +1,8 @@
+pvc_name: postgres-pvc
+db_network: moonshot_net
+db_host: moonshotdb
+db_image: postgres:15.4
+db_name: moonshot
+db_username: admin
+db_password: password
+db_port: 5432

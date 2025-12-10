@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+  labels:
+    app: postgresdb
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: postgresdb
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: postgresdb
+    spec:
+      containers:
+        - name: postgres
+          image: "postgres:15.4"
+          env: # The variables below could be set on a ConfigMap object
+            - name: POSTGRES_ALLOW_EMPTY_PASSWORD
+              value: "true"
+            - name: POSTGRES_DB
+              value: "{{ db_name }}"
+            - name: POSTGRES_USER
+              value: "{{ db_username }}"
+            - name: POSTGRES_PASSWORD
+              value: "{{ db_password }}"
+            - name: PGDATA
+              value: /var/lib/postgresql/data/ascn
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: postgres-persistent-storage
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: postgres-persistent-storage
+          persistentVolumeClaim:
+            claimName: "{{ pvc_name }}"
